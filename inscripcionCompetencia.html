@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción a Competencia de Programación - UTN</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        form {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 700px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #003366; /* Azul UTN aproximado */
+            margin-bottom: 30px;
+        }
+        fieldset {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        legend {
+            font-weight: bold;
+            padding: 0 10px;
+            color: #003366;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="file"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Importante para el ancho 100% */
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding-top: 5px;
+        }
+        .radio-item, .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: normal;
+        }
+        .range-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button[type="submit"] {
+            background-color: #003366;
+            color: white;
+        }
+        button[type="submit"]:hover {
+            background-color: #0055aa;
+        }
+        button[type="reset"] {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        button[type="reset"]:hover {
+            background-color: #d0d0d0;
+        }
+        .note {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <form action="#" method="post" enctype="multipart/form-data">
+        <h1>Inscripción Competencia de Programación</h1>
+
+        <!-- SECCIÓN 1: DATOS DEL EQUIPO -->
+        <fieldset>
+            <legend>Datos del Equipo</legend>
+            
+            <div class="form-group">
+                <label for="nombreEquipo">Nombre del equipo:</label>
+                <input type="text" id="nombreEquipo" name="nombreEquipo" required 
+                       minlength="3" maxlength="30" placeholder="Ej: Los Bits de la 3K4">
+            </div>
+
+            <div class="form-group">
+                <label for="cantIntegrantes">Cantidad de integrantes:</label>
+                <input type="number" id="cantIntegrantes" name="cantIntegrantes" required 
+                       min="2" max="4">
+            </div>
+
+            <div class="form-group">
+                <label>Categoría:</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="categoria" value="Principiante" required> Principiante</label>
+                    <label class="radio-item"><input type="radio" name="categoria" value="Intermedio"> Intermedio</label>
+                    <label class="radio-item"><input type="radio" name="categoria" value="Avanzado"> Avanzado</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="logoEquipo">Logo del equipo (opcional):</label>
+                <input type="file" id="logoEquipo" name="logoEquipo" accept="image/png, image/jpeg">
+                <div class="note">Formatos permitidos: PNG, JPEG</div>
+            </div>
+        </fieldset>
+
+        <!-- SECCIÓN 2: DATOS DEL CAPITÁN -->
+        <fieldset>
+            <legend>Datos del Capitán</legend>
+            
+            <div class="form-group">
+                <label for="nombreCapitan">Nombre completo del capitán:</label>
+                <!-- PATTERN 1: Solo letras y espacios -->
+                <input type="text" id="nombreCapitan" name="nombreCapitan" required 
+                       pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+" title="Solo se permiten letras y espacios">
+            </div>
+
+            <div class="form-group">
+                <label for="legajoCapitan">Legajo:</label>
+                <!-- PATTERN 2: Exactamente 5 dígitos -->
+                <input type="text" id="legajoCapitan" name="legajoCapitan" required 
+                       pattern="\d{5}" title="Debe ser un número de exactamente 5 dígitos"
+                       placeholder="Ej: 92199">
+            </div>
+
+            <div class="form-group">
+                <label for="emailCapitan">Email:</label>
+                <input type="email" id="emailCapitan" name="emailCapitan" required 
+                       placeholder="capitan@ejemplo.com">
+            </div>
+
+            <div class="form-group">
+                <label for="telCapitan">Teléfono (opcional):</label>
+                <input type="tel" id="telCapitan" name="telCapitan">
+            </div>
+
+            <div class="form-group">
+                <label for="carrera">Carrera:</label>
+                <select id="carrera" name="carrera" required>
+                    <option value="" disabled selected>Seleccione una carrera...</option>
+                    <option value="Ingeniería en Sistemas">Ingeniería en Sistemas de Información</option>
+                    <option value="Ingeniería Industrial">Ingeniería Industrial</option>
+                    <option value="Ingeniería Electrónica">Ingeniería Electrónica</option>
+                    <option value="Ingeniería Mecánica">Ingeniería Mecánica</option>
+                    <option value="Ingeniería Civil">Ingeniería Civil</option>
+                </select>
+            </div>
+        </fieldset>
+
+        <!-- SECCIÓN 3: PREFERENCIAS DE COMPETENCIA -->
+        <fieldset>
+            <legend>Preferencias de Competencia</legend>
+            
+            <div class="form-group">
+                <label for="lenguaje">Lenguaje de programación preferido:</label>
+                <input type="text" id="lenguaje" name="lenguaje" list="lenguajesList" required 
+                       placeholder="Escriba o seleccione...">
+                <datalist id="lenguajesList">
+                    <option value="C++">
+                    <option value="Java">
+                    <option value="Python">
+                    <option value="C#">
+                    <option value="JavaScript">
+                    <option value="Go">
+                </datalist>
+            </div>
+
+            <div class="form-group">
+                <label for="experiencia">Nivel de experiencia del equipo (1-10):</label>
+                <div class="range-container">
+                    <input type="range" id="experiencia" name="experiencia" min="1" max="10" value="5" 
+                           oninput="valExperiencia.value = experiencia.value">
+                    <output id="valExperiencia" for="experiencia">5</output>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Conocimientos del equipo:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="checkbox" name="conocimientos" value="Algoritmos"> Algoritmos</label>
+                    <label class="checkbox-item"><input type="checkbox" name="conocimientos" value="Estructuras de datos"> Estructuras de datos</label>
+                    <label class="checkbox-item"><input type="checkbox" name="conocimientos" value="Bases de datos"> Bases de datos</label>
+                    <label class="checkbox-item"><input type="checkbox" name="conocimientos" value="Desarrollo web"> Desarrollo web</label>
+                    <label class="checkbox-item"><input type="checkbox" name="conocimientos" value="Desarrollo movil"> Desarrollo móvil</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="motivacion">Motivación para participar (opcional):</label>
+                <textarea id="motivacion" name="motivacion" maxlength="200" rows="3" 
+                          placeholder="¿Por qué quieren participar?"></textarea>
+            </div>
+        </fieldset>
+
+        <!-- SECCIÓN 4: CONFIRMACIÓN -->
+        <fieldset>
+            <legend>Confirmación</legend>
+            <div class="form-group">
+                <label class="checkbox-item">
+                    <input type="checkbox" name="aceptoTerminos" required> 
+                    Acepto las bases y condiciones de la competencia
+                </label>
+            </div>
+        </fieldset>
+
+        <div class="buttons">
+            <button type="submit">Inscribir equipo</button>
+            <button type="reset">Limpiar</button>
+        </div>
+    </form>
+
+</body>
+</html>
